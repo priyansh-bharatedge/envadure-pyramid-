@@ -1409,7 +1409,7 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 12px;
   overflow: hidden;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
-  cursor: pointer;
+  cursor: default;
   display: flex;
   flex-direction: column;
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
@@ -1550,6 +1550,10 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.35;
   margin: 0 0 0.55rem;
   transition: color 0.2s ease;
+}
+
+.project-title:last-child {
+  margin-bottom: 0;
 }
 
 .project-card:hover .project-title {
@@ -2460,72 +2464,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
-   Sticky Bottom Conversion Pill
+   Sticky Bottom Conversion Pill (Disabled)
    ========================================================================== */
 .sticky-conversion-bar {
   display: none !important;
-}
-
-.sticky-conv-text {
-  font-size: 0.875rem;
-  color: #e2e8f0;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.sticky-conv-badge {
-  background: var(--brand-teal);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-full);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.sticky-conv-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.sticky-conv-btn {
-  background: var(--brand-teal);
-  color: #ffffff;
-  padding: 0.45rem 1.15rem;
-  border-radius: var(--radius-full);
-  font-size: 0.825rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  transition: var(--transition);
-}
-
-.sticky-conv-btn:hover {
-  background: var(--brand-teal-light);
-  transform: translateY(-1px);
-}
-
-.sticky-conv-phone {
-  color: #cbd5e1;
-  font-size: 0.825rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  transition: var(--transition);
-}
-
-.sticky-conv-phone:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
 }
 
 @media (max-width: 900px) {
@@ -2535,22 +2477,6 @@ h1, h2, h3, h4, h5, h6 {
   .audit-quick-grid, .exec-highlight-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
-  }
-  .sticky-conversion-bar {
-    width: calc(100% - 2rem);
-    justify-content: space-between;
-    padding: 0.6rem 0.85rem;
-  }
-  .sticky-conv-text {
-    display: none;
-  }
-  .sticky-conv-actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .sticky-conv-btn, .sticky-conv-phone {
-    flex: 1;
-    justify-content: center;
   }
 }
 

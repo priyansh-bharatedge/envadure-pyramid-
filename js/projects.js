@@ -48,7 +48,7 @@ function initProjectsGrid() {
     }
 
     grid.innerHTML = filtered.map(p => `
-      <div class="project-card" onclick="openProjectModal('${p.id}')">
+      <div class="project-card">
         <div class="project-img-frame">
           <img src="${p.img}" alt="${p.name}" loading="lazy">
           <div class="project-img-overlay"></div>
@@ -56,24 +56,10 @@ function initProjectsGrid() {
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             <span>${p.city}</span>
           </span>
-          <span class="project-inspect-btn" title="View Technical Scope & Specs">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-          </span>
         </div>
         <div class="project-content">
           <div class="project-category-kicker">${p.categoryLabel}</div>
           <h3 class="project-title">${p.name}</h3>
-          <div class="project-scope-meta">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-            <span>${p.scope}</span>
-          </div>
-          <p class="project-desc">${p.summary}</p>
-          <div class="project-cta-bar">
-            <span class="project-cta-text">Technical Scope &amp; Specs</span>
-            <span class="project-action-circle">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </div>
         </div>
       </div>
     `).join('');
