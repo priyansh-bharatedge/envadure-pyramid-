@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
   highlightActiveNav();
   initExecutiveHub();
   initQuickAuditForm();
-  initStickyConversionBar();
 });
 
 /* Mobile Menu Toggle */
@@ -115,7 +114,7 @@ function init7DMatrix() {
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M10 2v7.31M14 9.3V1.99M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"></path>
             </svg>
-            The Building Science
+            ${data.scienceTitle || 'The Building Science'}
           </div>
           <p class="info-block-text">${data.science}</p>
         </div>
@@ -153,21 +152,48 @@ function initModalHandlers() {
   const modal = document.getElementById('projectModal');
   const closeBtn = document.getElementById('modalCloseBtn');
 
-  if (!modal) return;
+  if (modal) {
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => closeModal());
+    }
 
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => closeModal());
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
   }
 
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      closeModal();
+  // Panoramic Framework Lightbox Modal
+  const panoramicModal = document.getElementById('panoramicModal');
+  const expandBtn = document.getElementById('expandPanoramicBtn');
+  const panoramicCloseBtn = document.getElementById('panoramicCloseBtn');
+  const panoramicBackdrop = document.getElementById('panoramicBackdrop');
+
+  if (panoramicModal) {
+    if (expandBtn) {
+      expandBtn.addEventListener('click', () => {
+        panoramicModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
     }
-  });
+
+    function closePanoramic() {
+      panoramicModal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    if (panoramicCloseBtn) panoramicCloseBtn.addEventListener('click', closePanoramic);
+    if (panoramicBackdrop) panoramicBackdrop.addEventListener('click', closePanoramic);
+  }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
-      closeModal();
+    if (e.key === 'Escape') {
+      if (modal && modal.classList.contains('active')) closeModal();
+      if (panoramicModal && panoramicModal.classList.contains('active')) {
+        panoramicModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
     }
   });
 }
@@ -264,19 +290,5 @@ function initQuickAuditForm() {
       `;
     }
   });
-}
-
-/* Sticky Bottom Conversion Bar Reveal on Scroll */
-function initStickyConversionBar() {
-  const stickyBar = document.getElementById('stickyConversionBar');
-  if (!stickyBar) return;
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 450) {
-      stickyBar.classList.add('visible');
-    } else {
-      stickyBar.classList.remove('visible');
-    }
-  }, { passive: true });
 }
 

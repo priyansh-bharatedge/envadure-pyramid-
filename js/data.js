@@ -410,14 +410,14 @@ const SEVEN_D_MATRIX_DATA = [
     num: '1',
     title: 'Geography & Geotechnical Profile',
     scienceTitle: 'The Building Science',
-    science: 'Analysis of soil geochemistry (pH levels, sulfate /chloride concentrations, etc and hydrological dynamics (static hydraulic pressure vs. dynamic perched water tables).',
-    specImpact: 'Choosing a membrane that can withstand high chemical attacks without depolymerizing.'
+    science: 'Analysis of where the structure is being built to assess impact of local climatic factors, study of actual site soil investigation reports to assess influence of geochemistry (pH levels, sulfate /chloride concentrations, etc ) and hydrological dynamics such as ground water table movements, hydrostatic water pressure and dynamic perched water tables.',
+    specImpact: 'Choosing a waterproofing membrane that can withstand expected hydrostatic pressures and high chemical attacks without depolymerizing.'
   },
   {
     id: 'dim-2',
     num: '2',
     title: 'Structural & Asset Usage',
-    scienceTitle: 'The Building Science',
+    scienceTitle: 'The Waterproofing Science',
     science: 'Tailoring the dry-envelope requirement based on interior usage classes (e.g., Grade 1 for basements with open parking structures vs. Grade 3 for hyper-sensitive data centers or habitable basements with offices or shops ).',
     specImpact: 'Designing multi-tier redundant barrier systems (Type A barrier + Type B integral + Type C drained protection) for critical zones.'
   },
@@ -427,7 +427,7 @@ const SEVEN_D_MATRIX_DATA = [
     title: 'Climate & Microclimate Dynamics',
     scienceTitle: 'The Waterproofing Science',
     science: 'Designing for solar exposure, UV degradation rates, temperature fluctuations, wind-driven rain vectors, and thermal expansion-contraction cycles.',
-    specImpact: 'Specifying high-elasticity, crack-bridging liquid membranes in high-thermal fluctuation zones vs. robust sheet membranes for subterranean, temperature-stable basements.'
+    specImpact: 'Specifying dynamic crack bridging reinforced liquid membranes in high thermal fluctuation zones and wind driven resistant external facade solutions in coastal zones'
   },
   {
     id: 'dim-4',
