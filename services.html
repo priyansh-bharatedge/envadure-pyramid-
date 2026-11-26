@@ -143,7 +143,7 @@
         </p>
       </div>
 
-      <div class="surface-grid">
+      <div class="surface-grid" id="servicesGrid">
         <!-- 1. Complex Underground Structures & Basements -->
         <div class="surface-card" id="basement">
           <div class="surface-img-wrap">
@@ -612,6 +612,39 @@
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    // Dynamically sync services grid with ContentStore
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof ContentStore !== 'undefined') {
+        const services = ContentStore.getServices();
+        const grid = document.getElementById('servicesGrid');
+        if (grid && Array.isArray(services) && services.length > 0) {
+          grid.innerHTML = services.map(s => `
+            <div class="surface-card" id="${s.id || ''}">
+              <div class="surface-img-wrap">
+                <img src="${s.img || 'extracted_assets/images/image12.png'}" alt="${s.title || ''}">
+                ${s.surfaceNumber ? `<span class="surface-badge">${s.surfaceNumber}</span>` : ''}
+              </div>
+              <div class="surface-body">
+                <h3 class="surface-title">${s.title || ''}</h3>
+                <p class="surface-text">${s.description || ''}</p>
+              </div>
+            </div>
+          `).join('');
+
+          // Preserve hash jump if URL has hash (e.g. services.html#basement)
+          if (window.location.hash) {
+            const target = document.querySelector(window.location.hash);
+            if (target) {
+              setTimeout(() => {
+                target.scrollIntoView({ behavior: 'smooth' });
+              }, 120);
+            }
+          }
+        }
+      }
+    });
+  </script>
 </body>
 
 </html>

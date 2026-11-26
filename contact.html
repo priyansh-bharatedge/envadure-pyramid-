@@ -625,20 +625,34 @@
       const eventLoc = document.getElementById('eventLocation').value.trim();
       const eventDate = document.getElementById('eventDate').value.trim();
       const feedback = document.getElementById('eventFormFeedback');
+      const submitBtn = document.querySelector('#eventInvitationForm button[type="submit"]');
+
+      if (window.sendInquiryMail) {
+        window.sendInquiryMail({
+          type: 'Keynote & Speaking Invitation',
+          name: person,
+          company: org,
+          email: email,
+          phone: mobile,
+          eventName: eventName,
+          eventLocation: eventLoc,
+          eventDate: eventDate
+        }, submitBtn);
+      }
 
       feedback.style.display = 'block';
-      feedback.style.background = 'rgba(13, 115, 107, 0.08)';
-      feedback.style.border = '1px solid var(--brand-teal)';
-      feedback.style.color = 'var(--text-dark)';
+      feedback.style.background = '#f0fdfa';
+      feedback.style.border = '1.5px solid #0d9488';
+      feedback.style.color = '#0f172a';
       feedback.innerHTML = `
         <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
-          <span style="font-size: 1.5rem; color: var(--brand-teal); line-height: 1;">✓</span>
+          <span style="font-size: 1.5rem; color: #0d9488; line-height: 1;">✓</span>
           <div>
-            <strong style="color: var(--brand-teal); font-size: 1.05rem;">Speaking Invitation Received!</strong>
-            <p style="margin-top: 0.35rem; color: var(--text-dark);">
+            <strong style="color: #0d9488; font-size: 1.05rem;">Speaking Invitation Received!</strong>
+            <p style="margin-top: 0.35rem; color: #0f172a; line-height: 1.55;">
               Thank you, <strong>${person}</strong> (${org}). Your keynote invitation for <strong>${eventName}</strong> (${eventLoc} on ${eventDate}) has been transmitted to Mehul Parikh's executive office.
             </p>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.35rem;">
+            <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
               We will review schedule availability and connect with you at <strong>${mobile}</strong> or <strong>${email}</strong>.
             </p>
           </div>
@@ -654,20 +668,32 @@
       const contactInfo = document.getElementById('topicContactEmail').value.trim();
       const topicDetails = document.getElementById('topicProposedDetails').value.trim();
       const feedback = document.getElementById('topicFormFeedback');
+      const submitBtn = document.querySelector('#topicProposalForm button[type="submit"]');
+
+      if (window.sendInquiryMail) {
+        window.sendInquiryMail({
+          type: 'Technical Topic Proposal',
+          name: personName,
+          company: orgName,
+          email: contactInfo.includes('@') ? contactInfo : '',
+          phone: !contactInfo.includes('@') ? contactInfo : '',
+          topic: topicDetails
+        }, submitBtn);
+      }
 
       feedback.style.display = 'block';
-      feedback.style.background = 'rgba(13, 115, 107, 0.08)';
-      feedback.style.border = '1px solid var(--brand-teal)';
-      feedback.style.color = 'var(--text-dark)';
+      feedback.style.background = '#f0fdfa';
+      feedback.style.border = '1.5px solid #0d9488';
+      feedback.style.color = '#0f172a';
       feedback.innerHTML = `
         <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
-          <span style="font-size: 1.5rem; color: var(--brand-teal); line-height: 1;">✓</span>
+          <span style="font-size: 1.5rem; color: #0d9488; line-height: 1;">✓</span>
           <div>
-            <strong style="color: var(--brand-teal); font-size: 1.05rem;">Topic Proposal Received!</strong>
-            <p style="margin-top: 0.35rem; color: var(--text-dark);">
+            <strong style="color: #0d9488; font-size: 1.05rem;">Topic Proposal Received!</strong>
+            <p style="margin-top: 0.35rem; color: #0f172a; line-height: 1.55;">
               Thank you, <strong>${personName}</strong> (${orgName}). Your topic proposal has been submitted directly to Mehul Parikh's advisory desk.
             </p>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.35rem;">
+            <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
               We will review this subject for our upcoming technical publication series and connect with you at <strong>${contactInfo}</strong>.
             </p>
           </div>
@@ -688,23 +714,46 @@
       const segment = document.getElementById('projectSegment') ? document.getElementById('projectSegment').value : '';
       const areaSize = document.getElementById('projectAreaSize') ? document.getElementById('projectAreaSize').value : '';
       const msg = document.getElementById('contactMessage').value;
+      const submitBtn = document.querySelector('#contactForm button[type="submit"]');
+
+      if (window.sendInquiryMail) {
+        window.sendInquiryMail({
+          type: 'Project Consultation & Audit Inquiry',
+          name: name,
+          phone: phone,
+          email: email,
+          company: company,
+          city: city,
+          stage: stage,
+          segment: segment,
+          areaSize: areaSize,
+          message: msg
+        }, submitBtn);
+      }
 
       const feedback = document.getElementById('formFeedback');
       feedback.style.display = 'block';
-      feedback.style.background = 'rgba(13, 148, 136, 0.15)';
-      feedback.style.border = '1px solid var(--border-teal)';
-      feedback.style.color = '#ffffff';
-      feedback.innerHTML = `<strong>Thank you, ${name}!</strong> Your consultation request for ${city} (${company} • ${segment} • ${areaSize}) has been received. Mehul Parikh's advisory office will connect with you at <strong>${phone}</strong> or <strong>${email}</strong> within 24 hours.`;
-
-      // Prompt to also open WhatsApp for immediate priority
-      setTimeout(() => {
-        const waText = encodeURIComponent(`Hello Mehul Parikh, I submitted a consultation request for ${company} (${city}) - ${segment} (${areaSize}), stage: ${stage}. Name: ${name}, Phone: ${phone}.`);
-        if (confirm("Would you like to open WhatsApp now to connect directly with Mehul Parikh?")) {
-          window.open(`https://wa.me/919867524600?text=${waText}`, '_blank');
-        }
-      }, 800);
+      feedback.style.background = '#f0fdfa';
+      feedback.style.border = '1.5px solid #0d9488';
+      feedback.style.color = '#0f172a';
+      feedback.innerHTML = `
+        <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+          <span style="font-size: 1.5rem; color: #0d9488; line-height: 1;">✓</span>
+          <div>
+            <strong style="color: #0d9488; font-size: 1.05rem;">Consultation Request Received!</strong>
+            <p style="margin-top: 0.35rem; color: #0f172a; line-height: 1.55;">
+              Thank you, <strong>${name}</strong>! Your consultation request for <strong>${city}</strong> (${company} • ${segment} • ${areaSize}) has been received.
+            </p>
+            <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
+              Mehul Parikh's advisory office will connect with you at <strong>${phone}</strong> or <strong>${email}</strong> within 24 hours.
+            </p>
+          </div>
+        </div>
+      `;
+      document.getElementById('contactForm').reset();
     }
   </script>
+  <script src="js/mailer.js"></script>
   <script src="js/main.js"></script>
 </body>
 

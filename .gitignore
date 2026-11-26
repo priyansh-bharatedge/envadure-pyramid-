@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+*.zip
+*.pptx
+dev-server.py
+start-server.bat

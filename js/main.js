@@ -266,6 +266,17 @@ function initQuickAuditForm() {
       return;
     }
 
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (window.sendInquiryMail) {
+      window.sendInquiryMail({
+        type: 'Quick Pre-Tender Audit Request',
+        name: name,
+        phone: phone,
+        stage: stage,
+        segment: type
+      }, submitBtn);
+    }
+
     const message = `Hello Mehul Parikh, I would like to request a Pre-Tender Technical Specification Audit.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Contact:* ${encodeURIComponent(phone)}%0A*Project Type:* ${encodeURIComponent(type || 'Not specified')}%0A*Project Stage:* ${encodeURIComponent(stage || 'Not specified')}`;
 
     const formBox = form.closest('.audit-form-box');
@@ -279,12 +290,8 @@ function initQuickAuditForm() {
           <p style="font-size: 0.925rem; color: #cbd5e1; line-height: 1.6; margin-bottom: 1.5rem;">
             Thank you, <strong>${name}</strong>. Mehul Parikh's senior building envelope engineering team will review your project parameters and contact you at <strong>${phone}</strong> within 2 business hours.
           </p>
-          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-            <a href="https://wa.me/919867524600?text=${message}" target="_blank" rel="noopener" class="btn btn-secondary" style="justify-content: center; background: #25d366; border-color: #25d366; color: #ffffff;">
-              <span>Accelerate via Direct WhatsApp</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-            <button onclick="location.reload()" class="btn btn-outline" style="justify-content: center; border-color: rgba(255, 255, 255, 0.2); color: #94a3b8; font-size: 0.85rem;">Submit Another Request</button>
+          <div style="display: flex; justify-content: center;">
+            <button onclick="location.reload()" class="btn btn-outline" style="border-color: rgba(255, 255, 255, 0.25); color: #cbd5e1; font-size: 0.875rem;">Submit Another Request</button>
           </div>
         </div>
       `;

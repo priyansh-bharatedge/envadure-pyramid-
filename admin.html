@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EnvaDure™ Admin Panel | Content Management Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --admin-bg: #f8fafc;
+      --admin-sidebar: #ffffff;
+      --admin-sidebar-hover: #f1f5f9;
+      --admin-card: #ffffff;
+      --admin-border: #e2e8f0;
+      --admin-text-main: #0f172a;
+      --admin-text-muted: #64748b;
+      --admin-teal: #0d9488;
+      --admin-teal-hover: #0f766e;
+      --admin-danger: #ef4444;
+      --admin-danger-hover: #dc2626;
+      --admin-success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--admin-bg);
+      color: var(--admin-text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation */
+    .admin-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--admin-border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+    }
+
+    .admin-brand img {
+      height: 44px;
+      width: auto;
+      border-radius: 4px;
+    }
+
+    .admin-brand-info h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--admin-text-main);
+      line-height: 1.2;
+    }
+
+    .admin-brand-info span {
+      font-size: 0.75rem;
+      color: var(--admin-teal);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .admin-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* App Layout */
+    .admin-wrapper {
+      display: flex;
+      flex: 1;
+    }
+
+    .admin-sidebar {
+      width: 260px;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--admin-border);
+    }
+
+    .nav-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      margin-bottom: 0.75rem;
+      padding-left: 0.75rem;
+    }
+
+    .admin-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      color: #475569;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      margin-bottom: 0.35rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .admin-nav-item:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .admin-nav-item.active {
+      background: var(--admin-teal);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.2);
+    }
+
+    .admin-nav-item svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 0.15rem 0.55rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .admin-nav-item.active .nav-badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .admin-main {
+      flex: 1;
+      padding: 2rem 2.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Content Views */
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Section Headers */
+    .view-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .view-header-title h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--admin-text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .view-header-title p {
+      font-size: 0.9rem;
+      color: var(--admin-text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Filter & Search Toolbar */
+    .toolbar-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--admin-border);
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0.45rem 0.85rem;
+      width: 320px;
+      max-width: 100%;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.875rem;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .toolbar-filters {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Data Tables & Cards */
+    .admin-table-card {
+      background: #ffffff;
+      border: 1px solid var(--admin-border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+
+    .admin-table th {
+      background: #f8fafc;
+      padding: 0.85rem 1.15rem;
+      font-weight: 700;
+      color: #475569;
+      border-bottom: 1px solid var(--admin-border);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .admin-table td {
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid var(--admin-border);
+      vertical-align: middle;
+      color: #1e293b;
+    }
+
+    .admin-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .admin-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    .table-thumb {
+      width: 54px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(13, 148, 136, 0.12);
+      color: var(--admin-teal);
+    }
+
+    .badge-category {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Action Buttons */
+    .btn-action {
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--admin-border);
+      background: #ffffff;
+      color: var(--admin-text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-action:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .btn-action-primary {
+      background: var(--admin-teal);
+      border-color: var(--admin-teal);
+      color: #ffffff;
+    }
+
+    .btn-action-primary:hover {
+      background: var(--admin-teal-hover);
+      border-color: var(--admin-teal-hover);
+    }
+
+    .btn-action-danger {
+      color: var(--admin-danger);
+    }
+
+    .btn-action-danger:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    /* Modal Dialogs */
+    .admin-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .admin-modal {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--admin-border);
+      position: relative;
+    }
+
+    .admin-modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--admin-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-modal-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--admin-text-main);
+    }
+
+    .modal-close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: bold;
+      color: #64748b;
+    }
+
+    .admin-modal-body {
+      padding: 1.5rem;
+    }
+
+    .admin-modal-footer {
+      padding: 1rem 1.5rem;
+      background: #f8fafc;
+      border-top: 1px solid var(--admin-border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .form-row {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-row label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: #0f172a;
+    }
+
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus {
+      outline: none;
+      border-color: var(--admin-teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Thumbnail Selector Pill */
+    .image-picker-preview {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .image-picker-preview img {
+      width: 80px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .image-presets {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .image-preset-chip {
+      padding: 0.2rem 0.5rem;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .image-preset-chip:hover {
+      background: #e2e8f0;
+      border-color: var(--admin-teal);
+    }
+
+    /* Toast Notification */
+    .admin-toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 2000;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-left: 4px solid var(--admin-teal);
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(10px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Login Lock Screen */
+    #adminLockOverlay {
+      position: fixed;
+      inset: 0;
+      background: #f8fafc;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .login-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 16px;
+      padding: 3.5rem 3rem;
+      box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.08), 0 8px 16px -6px rgba(15, 23, 42, 0.04);
+      border: 1px solid #e2e8f0;
+      border-top: 5px solid var(--admin-teal);
+      text-align: center;
+    }
+
+    .login-card img {
+      height: 75px;
+      width: auto;
+      margin-bottom: 1.5rem;
+      border-radius: 6px;
+    }
+
+    .login-card h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .login-card p {
+      font-size: 1rem;
+      color: #64748b;
+      margin-bottom: 2.15rem;
+      line-height: 1.55;
+    }
+
+    .login-input-group {
+      text-align: left;
+      margin-bottom: 1.45rem;
+    }
+
+    .login-input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .login-input-group input {
+      width: 100%;
+      padding: 0.9rem 1.15rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      background: #f8fafc;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .login-input-group input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--admin-teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    .login-btn {
+      width: 100%;
+      background: var(--admin-teal);
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      font-family: inherit;
+    }
+
+    .login-btn:hover {
+      background: var(--admin-teal-hover);
+    }
+
+    .login-btn:active {
+      transform: scale(0.99);
+    }
+
+    .login-error {
+      color: var(--admin-danger);
+      font-size: 0.9rem;
+      margin-top: 1.15rem;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Secure Login Overlay -->
+  <div id="adminLockOverlay">
+    <div class="login-card">
+      <img src="extracted_assets/images/1final-logo.jpeg" alt="EnvaDure™">
+      <h2>Executive Admin Console</h2>
+      <p>Log in to manage Services, Landmark Projects, Technical Articles & Announcements</p>
+
+      <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+        <div class="login-input-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" placeholder="Enter username" required autofocus autocomplete="username">
+        </div>
+        <div class="login-input-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" required
+            autocomplete="current-password">
+        </div>
+        <div
+          style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; font-size: 0.85rem; color: #64748b;">
+          <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+            <input type="checkbox" id="rememberMe" checked> Remember session
+          </label>
+          <span style="font-size: 0.78rem; color: var(--admin-teal); font-weight: 600;">EnvaDure™ Advisory</span>
+        </div>
+        <button type="submit" class="login-btn">Sign In to Dashboard →</button>
+        <div id="loginErrorMsg" class="login-error">Invalid username or password. Please try again.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top Header Navigation Bar -->
+  <header class="admin-header">
+    <a href="admin.html" class="admin-brand">
+      <img src="extracted_assets/images/1final-logo.jpeg" alt="EnvaDure™ Advisory">
+    </a>
+
+    <div class="admin-header-actions">
+      <!-- Quick View Links -->
+      <a href="index.html" target="_blank" class="btn-action" title="Open website in new tab">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+        <span>View Live Site</span>
+      </a>
+
+      <!-- Logout -->
+      <button class="btn-action btn-action-danger" onclick="adminLogout()" title="Log out">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        <span>Log Out</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main App Wrapper -->
+  <div class="admin-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div>
+        <div class="nav-group-title">Content Sections</div>
+        <div class="admin-nav-item active" onclick="switchTab('servicesTab', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+          <span>Services (8 Surfaces)</span>
+          <span class="nav-badge" id="badgeServicesCount">8</span>
+        </div>
+
+        <div class="admin-nav-item" onclick="switchTab('projectsTab', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          <span>Landmark Projects</span>
+          <span class="nav-badge" id="badgeProjectsCount">35+</span>
+        </div>
+
+        <div class="admin-nav-item" onclick="switchTab('blogsTab', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Blogs & Articles</span>
+          <span class="nav-badge" id="badgeBlogsCount">4</span>
+        </div>
+
+        <div class="admin-nav-item" onclick="switchTab('eventsTab', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Events & Highlights</span>
+          <span class="nav-badge" id="badgeEventsCount">4</span>
+        </div>
+      </div>
+
+      <!-- Quick Status -->
+
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main">
+
+      <!-- ===================================================================
+           TAB 1: SERVICES (8 SURFACES)
+           =================================================================== -->
+      <section id="servicesTab" class="tab-view active">
+        <div class="view-header">
+          <div class="view-header-title">
+            <h2>Services & Multi-Surface Solutions</h2>
+            <p>Manage the 8 core structural building envelope surfaces displayed on <code>services.html</code>.</p>
+          </div>
+          <button class="btn-action btn-action-primary" onclick="openSurfaceModal('add')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add New Surface Solution</span>
+          </button>
+        </div>
+
+        <div class="toolbar-bar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="servicesSearch" placeholder="Search surfaces by name or keyword..."
+              oninput="renderServicesTable()">
+          </div>
+          <a href="services.html" target="_blank" class="btn-action">
+            <span>Preview Services Page →</span>
+          </a>
+        </div>
+
+        <div class="admin-table-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th style="width: 80px;">Image</th>
+                <th style="width: 120px;">Badge</th>
+                <th>Surface Title</th>
+                <th style="width: 120px;">Anchor ID</th>
+                <th>Engineering Scope & Description</th>
+                <th style="width: 140px; text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="servicesTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 2: LANDMARK PROJECTS (35+ SHOWCASE)
+           =================================================================== -->
+      <section id="projectsTab" class="tab-view">
+        <div class="view-header">
+          <div class="view-header-title">
+            <h2>Landmark Projects Portfolio</h2>
+            <p>Manage all landmark high-rise, commercial, institutional & industrial projects on
+              <code>projects.html</code>.
+            </p>
+          </div>
+          <button class="btn-action btn-action-primary" onclick="openProjectModal('add')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add New Landmark Project</span>
+          </button>
+        </div>
+
+        <div class="toolbar-bar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="projectsSearch" placeholder="Search project name, city, scope, specs..."
+              oninput="renderProjectsTable()">
+          </div>
+
+          <div class="toolbar-filters">
+            <select id="projectsCategoryFilter" onchange="renderProjectsTable()"
+              style="padding: 0.45rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem; font-family: inherit; background: #fff;">
+              <option value="all">All Categories</option>
+              <option value="residential">Residential</option>
+              <option value="commercial">Commercial</option>
+              <option value="institutional">Institutional</option>
+              <option value="infrastructure">Infrastructure</option>
+              <option value="hospitality">Hospitality</option>
+              <option value="industrial">Industrial</option>
+            </select>
+            <a href="projects.html" target="_blank" class="btn-action">
+              <span>Preview Projects Page →</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="admin-table-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th style="width: 75px;">Photo</th>
+                <th>Project Name</th>
+                <th style="width: 120px;">Category</th>
+                <th style="width: 100px;">City</th>
+                <th>Scope of Waterproofing</th>
+                <th>Technical Specifications</th>
+                <th style="width: 130px; text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="projectsTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 3: BLOGS & TECHNICAL ARTICLES
+           =================================================================== -->
+      <section id="blogsTab" class="tab-view">
+        <div class="view-header">
+          <div class="view-header-title">
+            <h2>Blogs & Technical Articles</h2>
+            <p>Publish, draft and edit knowledge sharing publications on <code>blogs.html</code>.</p>
+          </div>
+          <button class="btn-action btn-action-primary" onclick="openBlogModal('add')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Write New Article</span>
+          </button>
+        </div>
+
+        <div class="toolbar-bar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="blogsSearch" placeholder="Search articles by title, category, excerpt..."
+              oninput="renderBlogsTable()">
+          </div>
+          <a href="blogs.html" target="_blank" class="btn-action">
+            <span>Preview Blogs Page →</span>
+          </a>
+        </div>
+
+        <div class="admin-table-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Article Title</th>
+                <th style="width: 160px;">Category</th>
+                <th style="width: 140px;">Status / Date</th>
+                <th style="width: 120px;">Author</th>
+                <th>Executive Summary / Excerpt</th>
+                <th style="width: 130px; text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="blogsTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 4: EVENTS & ANNOUNCEMENTS
+           =================================================================== -->
+      <section id="eventsTab" class="tab-view">
+        <div class="view-header">
+          <div class="view-header-title">
+            <h2>Events, Keynotes & Announcements</h2>
+            <p>Manage symposiums, committee sessions, awards and keynotes on <code>events.html</code>.</p>
+          </div>
+          <button class="btn-action btn-action-primary" onclick="openEventModal('add')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add New Event / Keynote</span>
+          </button>
+        </div>
+
+        <div class="toolbar-bar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="eventsSearch" placeholder="Search events by title, host, location..."
+              oninput="renderEventsTable()">
+          </div>
+          <a href="events.html" target="_blank" class="btn-action">
+            <span>Preview Events Page →</span>
+          </a>
+        </div>
+
+        <div class="admin-table-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Event / Engagement Title</th>
+                <th style="width: 140px;">Badge / Category</th>
+                <th style="width: 140px;">Timeline / Status</th>
+                <th style="width: 160px;">Host / Organization</th>
+                <th>Description</th>
+                <th style="width: 130px; text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="eventsTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: SERVICE SURFACE EDIT / ADD MODAL
+       ===================================================================== -->
+  <div id="surfaceModal" class="admin-modal-backdrop">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3 id="surfaceModalTitle">Edit Surface Solution</h3>
+        <button class="modal-close-btn" onclick="closeModal('surfaceModal')">✕</button>
+      </div>
+      <form id="surfaceForm" onsubmit="handleSurfaceSubmit(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="surfaceEditIndex" value="-1">
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="surfaceNumberInput">Surface Badge / Number *</label>
+              <input type="text" id="surfaceNumberInput" placeholder="e.g. Surface 01" required>
+            </div>
+            <div class="form-row">
+              <label for="surfaceIdInput">Anchor ID (Slug for URL #hash) *</label>
+              <input type="text" id="surfaceIdInput" placeholder="e.g. basement" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="surfaceTitleInput">Surface Title *</label>
+            <input type="text" id="surfaceTitleInput" placeholder="e.g. Complex Underground Structures & Basements"
+              required>
+          </div>
+
+          <div class="form-row">
+            <label for="surfaceImgInput">Image URL / Path or Upload from Folder *</label>
+            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;">
+              <input type="text" id="surfaceImgInput" placeholder="e.g. extracted_assets/images/image12.png or choose from folder..." required
+                oninput="updateSurfaceImgPreview(this.value)" style="flex: 1;">
+              <label class="btn-action" style="cursor: pointer; white-space: nowrap; padding: 0.65rem 0.95rem; font-size: 0.85rem; font-weight: 600; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; display: inline-flex; align-items: center; gap: 0.4rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Upload from Folder</span>
+                <input type="file" accept="image/*" style="display: none;" onchange="handleFileUpload(event, 'surfaceImgInput', 'surfaceImgPreview')">
+              </label>
+            </div>
+            <div class="image-presets">
+              <span class="image-preset-chip" onclick="setSurfaceImg('extracted_assets/images/image12.png')">Basement
+                (img12)</span>
+              <span class="image-preset-chip" onclick="setSurfaceImg('extracted_assets/images/image13.png')">Podium
+                (img13)</span>
+              <span class="image-preset-chip"
+                onclick="setSurfaceImg('extracted_assets/images/image14.png')">Toilet/Kitchen (img14)</span>
+              <span class="image-preset-chip" onclick="setSurfaceImg('extracted_assets/images/image15.png')">Pools
+                (img15)</span>
+              <span class="image-preset-chip" onclick="setSurfaceImg('extracted_assets/images/image16.jpeg')">Balconies
+                (img16)</span>
+              <span class="image-preset-chip" onclick="setSurfaceImg('extracted_assets/images/image17.png')">Tanks
+                (img17)</span>
+              <span class="image-preset-chip" onclick="setSurfaceImg('extracted_assets/images/image18.png')">Terrace
+                (img18)</span>
+              <span class="image-preset-chip" onclick="setSurfaceImg('extracted_assets/images/image11.png')">Facade
+                (img11)</span>
+            </div>
+            <div class="image-picker-preview">
+              <img id="surfaceImgPreview" src="extracted_assets/images/image12.png" alt="Preview">
+              <span style="font-size: 0.8rem; color: #64748b;">Image preview for cards on services.html</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="surfaceDescInput">Engineering Scope & Durability Description *</label>
+            <textarea id="surfaceDescInput" rows="4"
+              placeholder="Detailed technical description of the waterproofing barrier systems..." required></textarea>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-action" onclick="closeModal('surfaceModal')">Cancel</button>
+          <button type="submit" class="btn-action btn-action-primary">Save Surface Solution</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: LANDMARK PROJECT EDIT / ADD MODAL
+       ===================================================================== -->
+  <div id="projectModal" class="admin-modal-backdrop">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3 id="projectModalTitle">Edit Landmark Project</h3>
+        <button class="modal-close-btn" onclick="closeModal('projectModal')">✕</button>
+      </div>
+      <form id="projectForm" onsubmit="handleProjectSubmit(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="projectEditIndex" value="-1">
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="projectNameInput">Project Name *</label>
+              <input type="text" id="projectNameInput" placeholder="e.g. Oberoi 360 West" required>
+            </div>
+            <div class="form-row">
+              <label for="projectCityInput">City *</label>
+              <input type="text" id="projectCityInput" placeholder="e.g. Mumbai" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="projectCategoryInput">Category *</label>
+              <select id="projectCategoryInput" required>
+                <option value="residential">Residential</option>
+                <option value="commercial">Commercial</option>
+                <option value="institutional">Institutional</option>
+                <option value="infrastructure">Infrastructure</option>
+                <option value="hospitality">Hospitality</option>
+                <option value="industrial">Industrial</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="projectIdInput">Unique ID (Slug) *</label>
+              <input type="text" id="projectIdInput" placeholder="e.g. oberoi-360-west" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="projectImgInput">Project Photo URL or Upload from Folder *</label>
+            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;">
+              <input type="text" id="projectImgInput" placeholder="e.g. extracted_assets/images/image20.png or choose from folder..." required
+                oninput="updateProjectImgPreview(this.value)" style="flex: 1;">
+              <label class="btn-action" style="cursor: pointer; white-space: nowrap; padding: 0.65rem 0.95rem; font-size: 0.85rem; font-weight: 600; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; display: inline-flex; align-items: center; gap: 0.4rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Upload from Folder</span>
+                <input type="file" accept="image/*" style="display: none;" onchange="handleFileUpload(event, 'projectImgInput', 'projectImgPreview')">
+              </label>
+            </div>
+            <div class="image-picker-preview">
+              <img id="projectImgPreview" src="extracted_assets/images/image20.png" alt="Preview">
+              <span style="font-size: 0.8rem; color: #64748b;">Image thumbnail displayed in projects grid</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="projectScopeInput">Scope of Waterproofing *</label>
+            <input type="text" id="projectScopeInput" placeholder="e.g. Subterranean Basements, Sky Decks & Podiums"
+              required>
+          </div>
+
+          <div class="form-row">
+            <label for="projectSpecsInput">Technical Specifications *</label>
+            <input type="text" id="projectSpecsInput"
+              placeholder="e.g. Pre-applied fully bonded HDPE membranes & multi-tier elastomeric protection" required>
+          </div>
+
+          <div class="form-row">
+            <label for="projectSummaryInput">Project Summary & Significance</label>
+            <textarea id="projectSummaryInput" rows="3"
+              placeholder="Context regarding the structural envelope requirements..."></textarea>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-action" onclick="closeModal('projectModal')">Cancel</button>
+          <button type="submit" class="btn-action btn-action-primary">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: BLOG ARTICLE EDIT / ADD MODAL
+       ===================================================================== -->
+  <div id="blogModal" class="admin-modal-backdrop">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3 id="blogModalTitle">Edit Technical Article</h3>
+        <button class="modal-close-btn" onclick="closeModal('blogModal')">✕</button>
+      </div>
+      <form id="blogForm" onsubmit="handleBlogSubmit(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="blogEditIndex" value="-1">
+
+          <div class="form-row">
+            <label for="blogTitleInput">Article Title *</label>
+            <input type="text" id="blogTitleInput"
+              placeholder="e.g. Why 93% of Building Leakages Originate in Pre-Tender BOQs Rather Than Product Failure"
+              required>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="blogCategoryInput">Category *</label>
+              <input type="text" id="blogCategoryInput" placeholder="e.g. Pre-Tender Governance / Basement Engineering"
+                required>
+            </div>
+            <div class="form-row">
+              <label for="blogStatusInput">Status / Date *</label>
+              <input type="text" id="blogStatusInput" placeholder="e.g. Drafting In Progress / Coming Soon" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="blogAuthorInput">Author *</label>
+              <input type="text" id="blogAuthorInput" value="Mehul Parikh" required>
+            </div>
+            <div class="form-row">
+              <label for="blogReadTimeInput">Read Time / Tag</label>
+              <input type="text" id="blogReadTimeInput" placeholder="e.g. 6 min read">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="blogExcerptInput">Excerpt / Summary Description *</label>
+            <textarea id="blogExcerptInput" rows="3" placeholder="Brief summary displayed on the card..."
+              required></textarea>
+          </div>
+
+          <div class="form-row">
+            <label for="blogContentInput">Full Content / Key Takeaways (Optional)</label>
+            <textarea id="blogContentInput" rows="4"
+              placeholder="Detailed engineering notes, bullet points, or reference notes..."></textarea>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-action" onclick="closeModal('blogModal')">Cancel</button>
+          <button type="submit" class="btn-action btn-action-primary">Save Article</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: EVENT / KEYNOTE EDIT / ADD MODAL
+       ===================================================================== -->
+  <div id="eventModal" class="admin-modal-backdrop">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3 id="eventModalTitle">Edit Event / Keynote</h3>
+        <button class="modal-close-btn" onclick="closeModal('eventModal')">✕</button>
+      </div>
+      <form id="eventForm" onsubmit="handleEventSubmit(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="eventEditIndex" value="-1">
+
+          <div class="form-row">
+            <label for="eventTitleInput">Event / Theme Title *</label>
+            <input type="text" id="eventTitleInput"
+              placeholder="e.g. Bureau of Indian Standards (BIS) CED41 Sectional Committee" required>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="eventBadgeInput">Category Badge *</label>
+              <input type="text" id="eventBadgeInput" placeholder="e.g. National Committee / PMC Masterclass" required>
+            </div>
+            <div class="form-row">
+              <label for="eventStatusInput">Status / Timeline *</label>
+              <input type="text" id="eventStatusInput" placeholder="e.g. Ongoing Engagement / Quarterly 2026" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="eventHostInput">Host / Organization *</label>
+              <input type="text" id="eventHostInput" placeholder="e.g. BIS CED41 Committee / CREDAI" required>
+            </div>
+            <div class="form-row">
+              <label for="eventLocInput">Location / Scope</label>
+              <input type="text" id="eventLocInput" placeholder="e.g. New Delhi / Pan-India">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="eventDescInput">Description *</label>
+            <textarea id="eventDescInput" rows="3"
+              placeholder="Summary of the presentation, committee work, or masterclass..." required></textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="eventLinkInput">Action Link (Optional)</label>
+              <input type="text" id="eventLinkInput" placeholder="e.g. contact.html?tab=event#inquirySection">
+            </div>
+            <div class="form-row">
+              <label for="eventLinkTextInput">Link Label</label>
+              <input type="text" id="eventLinkTextInput" placeholder="e.g. Invite Mehul Parikh">
+            </div>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-action" onclick="closeModal('eventModal')">Cancel</button>
+          <button type="submit" class="btn-action btn-action-primary">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="adminToast" class="admin-toast">
+    <span id="adminToastMsg">Item updated successfully!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script>
+    /* ==========================================================================
+       ADMIN PANEL LOGIC & STORAGE CONTROLLER
+       ========================================================================== */
+
+    const AUTH_KEY = 'envadure_admin_auth';
+    const PASSWORD_KEY = 'envadure_admin_custom_pwd';
+    const DEFAULT_USER = 'admin pyramid';
+    const DEFAULT_PASS = 'pyramidadmin@2224';
+
+    // --- Authentication & Session Check ---
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuth();
+      refreshAllViews();
+    });
+
+    function checkAuth() {
+      const isAuth = sessionStorage.getItem(AUTH_KEY) === 'true' || localStorage.getItem(AUTH_KEY) === 'true';
+      const overlay = document.getElementById('adminLockOverlay');
+      if (isAuth) {
+        overlay.style.display = 'none';
+      } else {
+        overlay.style.display = 'flex';
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('loginUsername').value.trim();
+      const pass = document.getElementById('loginPassword').value.trim();
+      const remember = document.getElementById('rememberMe').checked;
+      const validPass = localStorage.getItem(PASSWORD_KEY) || DEFAULT_PASS;
+      const validUser = DEFAULT_USER;
+
+      if (user.toLowerCase() === validUser.toLowerCase() && pass === validPass) {
+        if (remember) {
+          localStorage.setItem(AUTH_KEY, 'true');
+        } else {
+          sessionStorage.setItem(AUTH_KEY, 'true');
+        }
+        document.getElementById('adminLockOverlay').style.display = 'none';
+        showToast('Welcome to Executive Admin Console');
+      } else {
+        document.getElementById('loginErrorMsg').style.display = 'block';
+      }
+    }
+
+    function adminLogout() {
+      sessionStorage.removeItem(AUTH_KEY);
+      localStorage.removeItem(AUTH_KEY);
+      window.location.reload();
+    }
+
+    function promptChangePassword() {
+      const current = prompt('Enter your current admin password:');
+      const validPass = localStorage.getItem(PASSWORD_KEY) || DEFAULT_PASS;
+      if (current === validPass) {
+        const newPass = prompt('Enter new password (at least 6 characters):');
+        if (newPass && newPass.length >= 6) {
+          localStorage.setItem(PASSWORD_KEY, newPass);
+          alert('Password successfully updated!');
+          showToast('Admin password updated');
+        } else if (newPass) {
+          alert('Password must be at least 6 characters.');
+        }
+      } else if (current !== null) {
+        alert('Incorrect current password.');
+      }
+    }
+
+    // --- Tab Switching ---
+    function switchTab(tabId, element) {
+      document.querySelectorAll('.tab-view').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      if (element) element.classList.add('active');
+    }
+
+    // --- Modal Management ---
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Close on backdrop click
+    document.querySelectorAll('.admin-modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          backdrop.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.admin-modal-backdrop').forEach(b => {
+          b.style.display = 'none';
+        });
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Toast Notification
+    function showToast(msg) {
+      const toast = document.getElementById('adminToast');
+      const msgEl = document.getElementById('adminToastMsg');
+      if (toast && msgEl) {
+        msgEl.textContent = msg;
+        toast.style.display = 'flex';
+        setTimeout(() => {
+          toast.style.display = 'none';
+        }, 3200);
+      }
+    }
+
+    // Refresh all tables and badges
+    function refreshAllViews() {
+      renderServicesTable();
+      renderProjectsTable();
+      renderBlogsTable();
+      renderEventsTable();
+      updateBadgeCounts();
+    }
+
+    function updateBadgeCounts() {
+      const services = ContentStore.getServices();
+      const projects = ContentStore.getProjects();
+      const blogs = ContentStore.getBlogs();
+      const events = ContentStore.getEvents();
+
+      document.getElementById('badgeServicesCount').textContent = services.length;
+      document.getElementById('badgeProjectsCount').textContent = projects.length;
+      document.getElementById('badgeBlogsCount').textContent = blogs.length;
+      document.getElementById('badgeEventsCount').textContent = events.length;
+    }
+
+    /* ==========================================================================
+       SECTION 1: SERVICES (8 SURFACES) CRUD
+       ========================================================================== */
+    function renderServicesTable() {
+      const tbody = document.getElementById('servicesTableBody');
+      const search = (document.getElementById('servicesSearch')?.value || '').toLowerCase();
+      const services = ContentStore.getServices();
+
+      const filtered = services.filter(s => {
+        return !search ||
+          (s.title && s.title.toLowerCase().includes(search)) ||
+          (s.surfaceNumber && s.surfaceNumber.toLowerCase().includes(search)) ||
+          (s.description && s.description.toLowerCase().includes(search)) ||
+          (s.id && s.id.toLowerCase().includes(search));
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 2.5rem; color: #64748b;">No surface solutions match your search.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((s, idx) => {
+        const originalIndex = services.findIndex(item => item.id === s.id);
+        return `
+          <tr>
+            <td>
+              <img src="${s.img || 'extracted_assets/images/image12.png'}" class="table-thumb" alt="${s.title}">
+            </td>
+            <td><span class="badge-pill">${s.surfaceNumber || ''}</span></td>
+            <td><strong>${s.title}</strong></td>
+            <td><code>#${s.id || ''}</code></td>
+            <td style="max-width: 420px; color: #475569; font-size: 0.825rem; line-height: 1.5;">${s.description}</td>
+            <td style="text-align: right; white-space: nowrap;">
+              <button class="btn-action" onclick="openSurfaceModal('edit', ${originalIndex})">Edit</button>
+              <button class="btn-action btn-action-danger" onclick="deleteSurface(${originalIndex})">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openSurfaceModal(mode, index = -1) {
+      document.getElementById('surfaceEditIndex').value = index;
+      if (mode === 'edit' && index >= 0) {
+        const item = ContentStore.getServices()[index];
+        document.getElementById('surfaceModalTitle').textContent = 'Edit Surface Solution';
+        document.getElementById('surfaceNumberInput').value = item.surfaceNumber || '';
+        document.getElementById('surfaceIdInput').value = item.id || '';
+        document.getElementById('surfaceTitleInput').value = item.title || '';
+        document.getElementById('surfaceImgInput').value = item.img || '';
+        document.getElementById('surfaceDescInput').value = item.description || '';
+        updateSurfaceImgPreview(item.img || '');
+      } else {
+        const count = ContentStore.getServices().length + 1;
+        document.getElementById('surfaceModalTitle').textContent = 'Add New Surface Solution';
+        document.getElementById('surfaceNumberInput').value = `Surface ${count < 10 ? '0' + count : count}`;
+        document.getElementById('surfaceIdInput').value = `surface-${count}`;
+        document.getElementById('surfaceTitleInput').value = '';
+        document.getElementById('surfaceImgInput').value = 'extracted_assets/images/image12.png';
+        document.getElementById('surfaceDescInput').value = '';
+        updateSurfaceImgPreview('extracted_assets/images/image12.png');
+      }
+      openModal('surfaceModal');
+    }
+
+    function updateSurfaceImgPreview(src) {
+      const preview = document.getElementById('surfaceImgPreview');
+      if (preview && src) preview.src = src;
+    }
+
+    function setSurfaceImg(path) {
+      document.getElementById('surfaceImgInput').value = path;
+      updateSurfaceImgPreview(path);
+    }
+
+    function handleFileUpload(event, inputId, previewId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        const input = document.getElementById(inputId);
+        const preview = document.getElementById(previewId);
+        if (input) input.value = dataUrl;
+        if (preview) preview.src = dataUrl;
+        showToast(`Image "${file.name}" loaded from folder!`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSurfaceSubmit(e) {
+      e.preventDefault();
+      const index = parseInt(document.getElementById('surfaceEditIndex').value, 10);
+      const services = ContentStore.getServices();
+
+      const newSurface = {
+        id: document.getElementById('surfaceIdInput').value.trim(),
+        surfaceNumber: document.getElementById('surfaceNumberInput').value.trim(),
+        title: document.getElementById('surfaceTitleInput').value.trim(),
+        description: document.getElementById('surfaceDescInput').value.trim(),
+        img: document.getElementById('surfaceImgInput').value.trim() || 'extracted_assets/images/image12.png'
+      };
+
+      if (index >= 0 && index < services.length) {
+        services[index] = newSurface;
+        showToast(`Surface "${newSurface.title}" updated successfully!`);
+      } else {
+        services.push(newSurface);
+        showToast(`Surface "${newSurface.title}" added successfully!`);
+      }
+
+      ContentStore.saveServices(services);
+      closeModal('surfaceModal');
+      renderServicesTable();
+      updateBadgeCounts();
+    }
+
+    function deleteSurface(index) {
+      const services = ContentStore.getServices();
+      const target = services[index];
+      if (!target) return;
+      if (confirm(`Are you sure you want to delete "${target.title}"?`)) {
+        services.splice(index, 1);
+        ContentStore.saveServices(services);
+        showToast(`Surface removed`);
+        renderServicesTable();
+        updateBadgeCounts();
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 2: PROJECTS CRUD
+       ========================================================================== */
+    function renderProjectsTable() {
+      const tbody = document.getElementById('projectsTableBody');
+      const search = (document.getElementById('projectsSearch')?.value || '').toLowerCase();
+      const categoryFilter = document.getElementById('projectsCategoryFilter')?.value || 'all';
+      const projects = ContentStore.getProjects();
+
+      const filtered = projects.filter(p => {
+        const matchesCategory = categoryFilter === 'all' || p.category === categoryFilter;
+        const matchesSearch = !search ||
+          (p.name && p.name.toLowerCase().includes(search)) ||
+          (p.city && p.city.toLowerCase().includes(search)) ||
+          (p.scope && p.scope.toLowerCase().includes(search)) ||
+          (p.specs && p.specs.toLowerCase().includes(search)) ||
+          (p.categoryLabel && p.categoryLabel.toLowerCase().includes(search));
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 2.5rem; color: #64748b;">No projects found matching the filter criteria.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        const originalIndex = projects.findIndex(item => item.id === p.id);
+        return `
+          <tr>
+            <td>
+              <img src="${p.img || 'extracted_assets/images/image20.png'}" class="table-thumb" alt="${p.name}">
+            </td>
+            <td><strong>${p.name}</strong></td>
+            <td><span class="badge-category">${p.categoryLabel || p.category}</span></td>
+            <td>${p.city || ''}</td>
+            <td style="max-width: 280px; color: #475569; font-size: 0.825rem;">${p.scope || ''}</td>
+            <td style="max-width: 320px; color: #475569; font-size: 0.825rem;">${p.specs || ''}</td>
+            <td style="text-align: right; white-space: nowrap;">
+              <button class="btn-action" onclick="openProjectModal('edit', ${originalIndex})">Edit</button>
+              <button class="btn-action btn-action-danger" onclick="deleteProject(${originalIndex})">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openProjectModal(mode, index = -1) {
+      document.getElementById('projectEditIndex').value = index;
+      if (mode === 'edit' && index >= 0) {
+        const item = ContentStore.getProjects()[index];
+        document.getElementById('projectModalTitle').textContent = 'Edit Landmark Project';
+        document.getElementById('projectNameInput').value = item.name || '';
+        document.getElementById('projectCityInput').value = item.city || '';
+        document.getElementById('projectCategoryInput').value = item.category || 'residential';
+        document.getElementById('projectIdInput').value = item.id || '';
+        document.getElementById('projectImgInput').value = item.img || '';
+        document.getElementById('projectScopeInput').value = item.scope || '';
+        document.getElementById('projectSpecsInput').value = item.specs || '';
+        document.getElementById('projectSummaryInput').value = item.summary || '';
+        updateProjectImgPreview(item.img || '');
+      } else {
+        document.getElementById('projectModalTitle').textContent = 'Add New Landmark Project';
+        document.getElementById('projectNameInput').value = '';
+        document.getElementById('projectCityInput').value = '';
+        document.getElementById('projectCategoryInput').value = 'residential';
+        document.getElementById('projectIdInput').value = '';
+        document.getElementById('projectImgInput').value = 'extracted_assets/images/image20.png';
+        document.getElementById('projectScopeInput').value = '';
+        document.getElementById('projectSpecsInput').value = '';
+        document.getElementById('projectSummaryInput').value = '';
+        updateProjectImgPreview('extracted_assets/images/image20.png');
+      }
+      openModal('projectModal');
+    }
+
+    function updateProjectImgPreview(src) {
+      const preview = document.getElementById('projectImgPreview');
+      if (preview && src) preview.src = src;
+    }
+
+    function handleProjectSubmit(e) {
+      e.preventDefault();
+      const index = parseInt(document.getElementById('projectEditIndex').value, 10);
+      const projects = ContentStore.getProjects();
+      const catVal = document.getElementById('projectCategoryInput').value;
+      const catLabel = catVal.charAt(0).toUpperCase() + catVal.slice(1);
+
+      let pId = document.getElementById('projectIdInput').value.trim();
+      const pName = document.getElementById('projectNameInput').value.trim();
+      if (!pId) {
+        pId = pName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      }
+
+      const newProject = {
+        id: pId,
+        name: pName,
+        city: document.getElementById('projectCityInput').value.trim(),
+        category: catVal,
+        categoryLabel: catLabel,
+        img: document.getElementById('projectImgInput').value.trim() || 'extracted_assets/images/image20.png',
+        scope: document.getElementById('projectScopeInput').value.trim(),
+        specs: document.getElementById('projectSpecsInput').value.trim(),
+        summary: document.getElementById('projectSummaryInput').value.trim()
+      };
+
+      if (index >= 0 && index < projects.length) {
+        projects[index] = newProject;
+        showToast(`Project "${newProject.name}" updated!`);
+      } else {
+        projects.unshift(newProject);
+        showToast(`Project "${newProject.name}" added!`);
+      }
+
+      ContentStore.saveProjects(projects);
+      closeModal('projectModal');
+      renderProjectsTable();
+      updateBadgeCounts();
+    }
+
+    function deleteProject(index) {
+      const projects = ContentStore.getProjects();
+      const target = projects[index];
+      if (!target) return;
+      if (confirm(`Are you sure you want to delete project "${target.name}"?`)) {
+        projects.splice(index, 1);
+        ContentStore.saveProjects(projects);
+        showToast(`Project removed`);
+        renderProjectsTable();
+        updateBadgeCounts();
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 3: BLOGS & ARTICLES CRUD
+       ========================================================================== */
+    function renderBlogsTable() {
+      const tbody = document.getElementById('blogsTableBody');
+      const search = (document.getElementById('blogsSearch')?.value || '').toLowerCase();
+      const blogs = ContentStore.getBlogs();
+
+      const filtered = blogs.filter(b => {
+        return !search ||
+          (b.title && b.title.toLowerCase().includes(search)) ||
+          (b.category && b.category.toLowerCase().includes(search)) ||
+          (b.excerpt && b.excerpt.toLowerCase().includes(search)) ||
+          (b.author && b.author.toLowerCase().includes(search));
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 2.5rem; color: #64748b;">No articles found matching search.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((b, idx) => {
+        const originalIndex = blogs.findIndex(item => item.id === b.id);
+        return `
+          <tr>
+            <td><strong>${b.title}</strong></td>
+            <td><span class="badge-pill">${b.category || 'Article'}</span></td>
+            <td><span class="badge-category">${b.status || b.date || 'Coming Soon'}</span></td>
+            <td>${b.author || 'Mehul Parikh'}</td>
+            <td style="max-width: 380px; color: #475569; font-size: 0.825rem; line-height: 1.5;">${b.excerpt || ''}</td>
+            <td style="text-align: right; white-space: nowrap;">
+              <button class="btn-action" onclick="openBlogModal('edit', ${originalIndex})">Edit</button>
+              <button class="btn-action btn-action-danger" onclick="deleteBlog(${originalIndex})">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openBlogModal(mode, index = -1) {
+      document.getElementById('blogEditIndex').value = index;
+      if (mode === 'edit' && index >= 0) {
+        const item = ContentStore.getBlogs()[index];
+        document.getElementById('blogModalTitle').textContent = 'Edit Technical Article';
+        document.getElementById('blogTitleInput').value = item.title || '';
+        document.getElementById('blogCategoryInput').value = item.category || 'Pre-Tender Governance';
+        document.getElementById('blogStatusInput').value = item.status || 'Drafting In Progress';
+        document.getElementById('blogAuthorInput').value = item.author || 'Mehul Parikh';
+        document.getElementById('blogReadTimeInput').value = item.readTime || '';
+        document.getElementById('blogExcerptInput').value = item.excerpt || '';
+        document.getElementById('blogContentInput').value = item.content || '';
+      } else {
+        document.getElementById('blogModalTitle').textContent = 'Write New Technical Article';
+        document.getElementById('blogTitleInput').value = '';
+        document.getElementById('blogCategoryInput').value = 'Basement Engineering';
+        document.getElementById('blogStatusInput').value = 'Drafting In Progress';
+        document.getElementById('blogAuthorInput').value = 'Mehul Parikh';
+        document.getElementById('blogReadTimeInput').value = '6 min read';
+        document.getElementById('blogExcerptInput').value = '';
+        document.getElementById('blogContentInput').value = '';
+      }
+      openModal('blogModal');
+    }
+
+    function handleBlogSubmit(e) {
+      e.preventDefault();
+      const index = parseInt(document.getElementById('blogEditIndex').value, 10);
+      const blogs = ContentStore.getBlogs();
+      const bTitle = document.getElementById('blogTitleInput').value.trim();
+      const bCat = document.getElementById('blogCategoryInput').value.trim();
+
+      const newBlog = {
+        id: bTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+        title: bTitle,
+        category: bCat,
+        categorySlug: bCat.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        author: document.getElementById('blogAuthorInput').value.trim() || 'Mehul Parikh',
+        date: document.getElementById('blogStatusInput').value.trim() || 'Coming Soon',
+        status: document.getElementById('blogStatusInput').value.trim() || 'Drafting In Progress',
+        readTime: document.getElementById('blogReadTimeInput').value.trim() || '5 min read',
+        excerpt: document.getElementById('blogExcerptInput').value.trim(),
+        content: document.getElementById('blogContentInput').value.trim(),
+        img: 'extracted_assets/images/image2.png'
+      };
+
+      if (index >= 0 && index < blogs.length) {
+        blogs[index] = newBlog;
+        showToast(`Article "${newBlog.title}" updated!`);
+      } else {
+        blogs.unshift(newBlog);
+        showToast(`Article "${newBlog.title}" published!`);
+      }
+
+      ContentStore.saveBlogs(blogs);
+      closeModal('blogModal');
+      renderBlogsTable();
+      updateBadgeCounts();
+    }
+
+    function deleteBlog(index) {
+      const blogs = ContentStore.getBlogs();
+      const target = blogs[index];
+      if (!target) return;
+      if (confirm(`Are you sure you want to delete article "${target.title}"?`)) {
+        blogs.splice(index, 1);
+        ContentStore.saveBlogs(blogs);
+        showToast(`Article removed`);
+        renderBlogsTable();
+        updateBadgeCounts();
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 4: EVENTS & ANNOUNCEMENTS CRUD
+       ========================================================================== */
+    function renderEventsTable() {
+      const tbody = document.getElementById('eventsTableBody');
+      const search = (document.getElementById('eventsSearch')?.value || '').toLowerCase();
+      const events = ContentStore.getEvents();
+
+      const filtered = events.filter(e => {
+        return !search ||
+          (e.title && e.title.toLowerCase().includes(search)) ||
+          (e.badge && e.badge.toLowerCase().includes(search)) ||
+          (e.category && e.category.toLowerCase().includes(search)) ||
+          (e.host && e.host.toLowerCase().includes(search)) ||
+          (e.location && e.location.toLowerCase().includes(search)) ||
+          (e.description && e.description.toLowerCase().includes(search));
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 2.5rem; color: #64748b;">No events or announcements match search.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, idx) => {
+        const originalIndex = events.findIndex(e => e.id === item.id);
+        return `
+          <tr>
+            <td><strong>${item.title}</strong></td>
+            <td><span class="badge-pill">${item.badge || item.category || 'Event'}</span></td>
+            <td><span class="badge-category">${item.status || item.date || 'Active'}</span></td>
+            <td>${item.host || item.location || 'National'}</td>
+            <td style="max-width: 380px; color: #475569; font-size: 0.825rem; line-height: 1.5;">${item.description || ''}</td>
+            <td style="text-align: right; white-space: nowrap;">
+              <button class="btn-action" onclick="openEventModal('edit', ${originalIndex})">Edit</button>
+              <button class="btn-action btn-action-danger" onclick="deleteEvent(${originalIndex})">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openEventModal(mode, index = -1) {
+      document.getElementById('eventEditIndex').value = index;
+      if (mode === 'edit' && index >= 0) {
+        const item = ContentStore.getEvents()[index];
+        document.getElementById('eventModalTitle').textContent = 'Edit Event / Keynote';
+        document.getElementById('eventTitleInput').value = item.title || '';
+        document.getElementById('eventBadgeInput').value = item.badge || item.category || '';
+        document.getElementById('eventStatusInput').value = item.status || item.date || '';
+        document.getElementById('eventHostInput').value = item.host || '';
+        document.getElementById('eventLocInput').value = item.location || '';
+        document.getElementById('eventDescInput').value = item.description || '';
+        document.getElementById('eventLinkInput').value = item.link || '';
+        document.getElementById('eventLinkTextInput').value = item.linkText || '';
+      } else {
+        document.getElementById('eventModalTitle').textContent = 'Add New Event / Keynote';
+        document.getElementById('eventTitleInput').value = '';
+        document.getElementById('eventBadgeInput').value = 'Keynote Theme';
+        document.getElementById('eventStatusInput').value = 'Upcoming 2026';
+        document.getElementById('eventHostInput').value = '';
+        document.getElementById('eventLocInput').value = '';
+        document.getElementById('eventDescInput').value = '';
+        document.getElementById('eventLinkInput').value = 'contact.html?tab=event#inquirySection';
+        document.getElementById('eventLinkTextInput').value = 'Invite Mehul Parikh';
+      }
+      openModal('eventModal');
+    }
+
+    function handleEventSubmit(e) {
+      e.preventDefault();
+      const index = parseInt(document.getElementById('eventEditIndex').value, 10);
+      const events = ContentStore.getEvents();
+      const eTitle = document.getElementById('eventTitleInput').value.trim();
+      const eBadge = document.getElementById('eventBadgeInput').value.trim();
+
+      const newEvent = {
+        id: eTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+        title: eTitle,
+        category: eBadge,
+        categorySlug: eBadge.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        badge: eBadge,
+        status: document.getElementById('eventStatusInput').value.trim() || 'Active',
+        date: document.getElementById('eventStatusInput').value.trim() || 'Active',
+        host: document.getElementById('eventHostInput').value.trim(),
+        location: document.getElementById('eventLocInput').value.trim(),
+        description: document.getElementById('eventDescInput').value.trim(),
+        link: document.getElementById('eventLinkInput').value.trim() || 'contact.html?tab=event#inquirySection',
+        linkText: document.getElementById('eventLinkTextInput').value.trim() || 'Invite Mehul Parikh',
+        img: 'extracted_assets/images/image6.png'
+      };
+
+      if (index >= 0 && index < events.length) {
+        events[index] = newEvent;
+        showToast(`Event "${newEvent.title}" updated!`);
+      } else {
+        events.unshift(newEvent);
+        showToast(`Event "${newEvent.title}" added!`);
+      }
+
+      ContentStore.saveEvents(events);
+      closeModal('eventModal');
+      renderEventsTable();
+      updateBadgeCounts();
+    }
+
+    function deleteEvent(index) {
+      const events = ContentStore.getEvents();
+      const target = events[index];
+      if (!target) return;
+      if (confirm(`Are you sure you want to delete event "${target.title}"?`)) {
+        events.splice(index, 1);
+        ContentStore.saveEvents(events);
+        showToast(`Event removed`);
+        renderEventsTable();
+        updateBadgeCounts();
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 5: BACKUP, EXPORT & HOSTINGER DEPLOYMENT
+       ========================================================================== */
+    function downloadDataJsFile() {
+      const allData = ContentStore.getAll();
+      const matrixStr = typeof SEVEN_D_MATRIX_DATA !== 'undefined' ? JSON.stringify(SEVEN_D_MATRIX_DATA, null, 2) : '[]';
+
+      const fileContent = `/* ==========================================================================
+   PYRAMID WATERPROOFING SERVICES & ENVADURE™
+   Unified Content Store, Technical Specifications & Project Catalog
+   Exported from Admin Panel on ${new Date().toISOString()}
+   ========================================================================== */
+
+const DEFAULT_SERVICES_DATA = ${JSON.stringify(allData.services, null, 2)};
+
+const DEFAULT_PROJECTS_DATA = ${JSON.stringify(allData.projects, null, 2)};
+
+const DEFAULT_BLOGS_DATA = ${JSON.stringify(allData.blogs, null, 2)};
+
+const DEFAULT_EVENTS_DATA = ${JSON.stringify(allData.events, null, 2)};
+
+const SEVEN_D_MATRIX_DATA = ${matrixStr};
+
+// Content Store Initialization
+(function() {
+  const STORAGE_KEY = 'envadure_site_content_v1';
+  function safeParse(str, fb) { try { return str ? JSON.parse(str) : fb; } catch(e) { return fb; } }
+
+  const ContentStore = {
+    STORAGE_KEY: STORAGE_KEY,
+    getAll: function() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const data = safeParse(raw, null);
+      if (!data) {
+        return {
+          services: JSON.parse(JSON.stringify(DEFAULT_SERVICES_DATA)),
+          projects: JSON.parse(JSON.stringify(DEFAULT_PROJECTS_DATA)),
+          blogs: JSON.parse(JSON.stringify(DEFAULT_BLOGS_DATA)),
+          events: JSON.parse(JSON.stringify(DEFAULT_EVENTS_DATA))
+        };
+      }
+      return {
+        services: Array.isArray(data.services) && data.services.length > 0 ? data.services : JSON.parse(JSON.stringify(DEFAULT_SERVICES_DATA)),
+        projects: Array.isArray(data.projects) && data.projects.length > 0 ? data.projects : JSON.parse(JSON.stringify(DEFAULT_PROJECTS_DATA)),
+        blogs: Array.isArray(data.blogs) && data.blogs.length > 0 ? data.blogs : JSON.parse(JSON.stringify(DEFAULT_BLOGS_DATA)),
+        events: Array.isArray(data.events) && data.events.length > 0 ? data.events : JSON.parse(JSON.stringify(DEFAULT_EVENTS_DATA))
+      };
+    },
+    saveAll: function(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        this._updateGlobals(data);
+        return true;
+      } catch(e) { return false; }
+    },
+    getServices: function() { return this.getAll().services; },
+    saveServices: function(l) { const d = this.getAll(); d.services = l; return this.saveAll(d); },
+    getProjects: function() { return this.getAll().projects; },
+    saveProjects: function(l) { const d = this.getAll(); d.projects = l; return this.saveAll(d); },
+    getBlogs: function() { return this.getAll().blogs; },
+    saveBlogs: function(l) { const d = this.getAll(); d.blogs = l; return this.saveAll(d); },
+    getEvents: function() { return this.getAll().events; },
+    saveEvents: function(l) { const d = this.getAll(); d.events = l; return this.saveAll(d); },
+    resetToDefaults: function(sec) {
+      const current = this.getAll();
+      if (!sec || sec === 'all') {
+        localStorage.removeItem(STORAGE_KEY);
+        const defs = {
+          services: JSON.parse(JSON.stringify(DEFAULT_SERVICES_DATA)),
+          projects: JSON.parse(JSON.stringify(DEFAULT_PROJECTS_DATA)),
+          blogs: JSON.parse(JSON.stringify(DEFAULT_BLOGS_DATA)),
+          events: JSON.parse(JSON.stringify(DEFAULT_EVENTS_DATA))
+        };
+        this._updateGlobals(defs);
+        return defs;
+      }
+      if (sec === 'services') current.services = JSON.parse(JSON.stringify(DEFAULT_SERVICES_DATA));
+      if (sec === 'projects') current.projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS_DATA));
+      if (sec === 'blogs') current.blogs = JSON.parse(JSON.stringify(DEFAULT_BLOGS_DATA));
+      if (sec === 'events') current.events = JSON.parse(JSON.stringify(DEFAULT_EVENTS_DATA));
+      this.saveAll(current);
+      return current;
+    },
+    _updateGlobals: function(d) {
+      window.SERVICES_DATA = d.services;
+      window.PROJECTS_DATA = d.projects;
+      window.BLOGS_DATA = d.blogs;
+      window.EVENTS_DATA = d.events;
+    },
+    exportJSON: function() { return JSON.stringify(this.getAll(), null, 2); },
+    importJSON: function(str) {
+      try {
+        const p = JSON.parse(str);
+        if (p.services || p.projects || p.blogs || p.events) {
+          return this.saveAll({
+            services: Array.isArray(p.services) ? p.services : this.getServices(),
+            projects: Array.isArray(p.projects) ? p.projects : this.getProjects(),
+            blogs: Array.isArray(p.blogs) ? p.blogs : this.getBlogs(),
+            events: Array.isArray(p.events) ? p.events : this.getEvents()
+          });
+        }
+        return false;
+      } catch(e) { return false; }
+    },
+    syncToServer: function(pwd) {
+      return fetch('api/save.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pwd || '', data: this.getAll() })
+      }).then(r => r.json());
+    }
+  };
+
+  const initial = ContentStore.getAll();
+  window.ContentStore = ContentStore;
+  window.SERVICES_DATA = initial.services;
+  window.PROJECTS_DATA = initial.projects;
+  window.BLOGS_DATA = initial.blogs;
+  window.EVENTS_DATA = initial.events;
+  window.SEVEN_D_MATRIX_DATA = SEVEN_D_MATRIX_DATA;
+})();
+
+var SERVICES_DATA = window.SERVICES_DATA;
+var PROJECTS_DATA = window.PROJECTS_DATA;
+var BLOGS_DATA = window.BLOGS_DATA;
+var EVENTS_DATA = window.EVENTS_DATA;
+`;
+
+      const blob = new Blob([fileContent], { type: 'application/javascript;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'data.js';
+      link.click();
+      showToast('data.js downloaded! Replace js/data.js to commit changes permanently.');
+    }
+
+    function downloadJsonBackup() {
+      const dataStr = ContentStore.exportJSON();
+      const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `envadure_content_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+      showToast('JSON backup exported');
+    }
+
+    function handleJsonImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const success = ContentStore.importJSON(e.target.result);
+        if (success) {
+          alert('Backup restored successfully!');
+          refreshAllViews();
+          showToast('Database restored from JSON');
+        } else {
+          alert('Invalid backup file. Import failed.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function syncWithHostingerServer() {
+      const validPass = localStorage.getItem(PASSWORD_KEY) || DEFAULT_PASS;
+      showToast('Connecting to Hostinger api/save.php...');
+      ContentStore.syncToServer(validPass)
+        .then(res => {
+          if (res.success) {
+            alert('Hostinger Server Sync: SUCCESS!\nAll content saved to server.');
+            showToast('Server sync completed!');
+          } else {
+            alert('Hostinger Server Sync Response: ' + (res.message || 'Unknown response'));
+          }
+        })
+        .catch(err => {
+          alert('Notice: Website is currently running in local offline mode (file:// or local dev).\n\nWhen you upload your website to your Hostinger plan, this button will directly write to Hostinger server storage!\n\nFor local saving, your edits are already stored in your browser storage and you can click "Download Updated data.js".');
+        });
+    }
+
+    function confirmResetDefaults() {
+      if (confirm('CAUTION: This will reset all Services, Projects, Blogs, and Events back to initial default presets. Continue?')) {
+        ContentStore.resetToDefaults('all');
+        refreshAllViews();
+        alert('All sections restored to factory presets.');
+        showToast('Factory presets restored');
+      }
+    }
+  </script>
+</body>
+
+</html>

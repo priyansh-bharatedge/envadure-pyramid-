@@ -9,7 +9,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function initProjectsGrid() {
   const grid = document.getElementById('projectsGrid');
-  if (!grid || typeof PROJECTS_DATA === 'undefined') return;
+  const getProjectsData = () => {
+    if (typeof ContentStore !== 'undefined') return ContentStore.getProjects();
+    if (typeof PROJECTS_DATA !== 'undefined') return PROJECTS_DATA;
+    return [];
+  };
+
+  const allProjects = getProjectsData();
+  if (!grid || !allProjects.length) return;
 
   const filterButtons = document.querySelectorAll('.filter-btn');
   const searchInput = document.getElementById('projectSearchInput');
@@ -19,18 +26,19 @@ function initProjectsGrid() {
   let searchQuery = '';
 
   function render() {
-    const filtered = PROJECTS_DATA.filter(p => {
+    const currentProjects = getProjectsData();
+    const filtered = currentProjects.filter(p => {
       const matchesFilter = activeFilter === 'all' || p.category === activeFilter;
       const matchesSearch = !searchQuery || 
-        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.city.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.scope.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.categoryLabel.toLowerCase().includes(searchQuery.toLowerCase());
+        (p.name && p.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        (p.city && p.city.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        (p.scope && p.scope.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        (p.categoryLabel && p.categoryLabel.toLowerCase().includes(searchQuery.toLowerCase()));
       return matchesFilter && matchesSearch;
     });
 
     if (countDisplay) {
-      countDisplay.textContent = `Showing ${filtered.length} of ${PROJECTS_DATA.length} Landmark Projects`;
+      countDisplay.textContent = `Showing ${filtered.length} of ${currentProjects.length} Landmark Projects`;
     }
 
     if (filtered.length === 0) {
